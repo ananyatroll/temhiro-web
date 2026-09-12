@@ -1,0 +1,46 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer utilities {
+  .noise-bg {
+    background-image: radial-gradient(rgba(16, 185, 129, 0.08) 1px, transparent 0);
+    background-size: 32px 32px;
+  }
+  .glow-emerald {
+    box-shadow: 0 0 50px -10px rgba(16, 185, 129, 0.25);
+  }
+  .glow-gold {
+    box-shadow: 0 0 35px -8px rgba(245, 158, 11, 0.25);
+  }
+  .border-glow {
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  .border-glow:hover {
+    border-color: rgba(16, 185, 129, 0.4);
+    box-shadow: 0 10px 30px -10px rgba(16, 185, 129, 0.2);
+    transform: translateY(-4px);
+  }
+  .apple-glass {
+    background: rgba(10, 13, 20, 0.75);
+    backdrop-filter: blur(20px) saturate(180%);
+    -webkit-backdrop-filter: blur(20px) saturate(180%);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  }
+}
+
+@keyframes marquee {
+  0% { transform: translateX(0%); }
+  100% { transform: translateX(-50%); }
+}
+
+.animate-marquee {
+  display: flex;
+  width: 200%;
+  animation: marquee 25s linear infinite;
+}
+
+.animate-marquee:hover {
+  animation-play-state: paused;
+}
