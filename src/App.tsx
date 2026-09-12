@@ -152,13 +152,11 @@ export default function App() {
               <a href="#features" class="hover:text-emerald-400 transition-colors">Features</a>
               <a href="#faq" class="hover:text-emerald-400 transition-colors">FAQ</a>
               <a 
-                href="#docs" 
-                onClick={(e) => {
-                  // If external docs link is provided or trigger legal docs
-                  setActiveDocModal('terms');
-                }}
-                class="text-emerald-400 hover:text-emerald-300 transition-colors font-semibold flex items-center space-x-1 cursor-pointer"
-                title="Documentation & Guides"
+                href="https://tinatappterms.netlify.app/" 
+                target="_blank"
+                rel="noreferrer"
+                class="text-emerald-400 hover:text-emerald-300 transition-colors font-semibold flex items-center space-x-1"
+                title="Documentation & Terms"
               >
                 <span>Docs</span>
                 <ExternalLink class="w-3.5 h-3.5" />
@@ -469,9 +467,9 @@ export default function App() {
           <div class="flex flex-col sm:flex-row items-center justify-between text-xs text-slate-500 gap-4">
             <div>© 2026 ተምህሮ / Temhiro. All rights reserved.</div>
             <div class="flex space-x-6 font-medium">
-              <button onClick={() => setActiveDocModal('privacy')} class="hover:text-emerald-600 transition-colors">Privacy Policy</button>
-              <button onClick={() => setActiveDocModal('terms')} class="hover:text-emerald-600 transition-colors">Terms of Service</button>
-              <button onClick={() => setActiveDocModal('eula')} class="hover:text-emerald-600 transition-colors">EULA Compliance</button>
+              <a href="https://tinatapprivacy.netlify.app/" target="_blank" rel="noreferrer" class="hover:text-emerald-600 transition-colors">Privacy Policy</a>
+              <a href="https://tinatappterms.netlify.app/" target="_blank" rel="noreferrer" class="hover:text-emerald-600 transition-colors">Terms of Service</a>
+              <a href="https://tinatappeula.vercel.app/" target="_blank" rel="noreferrer" class="hover:text-emerald-600 transition-colors">EULA Compliance</a>
             </div>
           </div>
         </div>
