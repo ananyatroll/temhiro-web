@@ -80,8 +80,8 @@ export default function App() {
     },
     {
       id: 4,
-      title: "AAU UAT Entrance Test Prep",
-      desc: "Elite preparation suite for Addis Ababa University Undergraduate Admission Test featuring verbal reasoning, speed math, and analytical logic banks.",
+      title: "(AAU, AASTU & ASTU) UAT Exams",
+      desc: "Elite preparation suite for AAU, AASTU, and ASTU Undergraduate Admission Tests featuring verbal reasoning, speed math, and analytical logic banks.",
       icon: BookMarked,
       image: "/screenshots/screenshot-4.png"
     },
@@ -109,7 +109,7 @@ export default function App() {
     },
     {
       q: "Which programs are included inside ተምህሮ?",
-      a: "ተምህሮ includes Grade 9–12 EUEE Prep, Freshman University courses, AAU UAT Entrance prep, and Department Exit Exam qualification modules."
+      a: "ተምህሮ includes Grade 9–12 EUEE Prep, Freshman University courses, (AAU, AASTU & ASTU) UAT Entrance prep, and Department Exit Exam qualification modules."
     }
   ];
 
