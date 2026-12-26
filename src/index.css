@@ -198,6 +198,8 @@ footer nav { flex-wrap: wrap; gap: 4px 28px }
   .start ol { gap: 28px }
   /* The phone opens under the exam that was tapped, where the finger already is */
   .packages .beside { display: none }
+  /* The same height for every text, so the page under it stands still when the exam changes */
+  .more p { min-height: calc(3 * 1.55em + 24px) }
   .more .phone.inline { display: block; width: min(280px, 84%); margin: 0 auto 36px; box-shadow: 0 0 0 1.5px #64748b }
   .choices { grid-template-columns: repeat(2, 1fr); gap: 8px; max-width: none }
   .choices button { display: grid; gap: 0; padding: 12px 18px; background: #ffffff59 }
@@ -205,6 +207,7 @@ footer nav { flex-wrap: wrap; gap: 4px 28px }
   .choices button:last-child { grid-column: span 2 }
 }
 @media (max-width: 480px) {
+  .more p { min-height: calc(4 * 1.55em + 24px) }
   .hero h1 { font-size: 44px }
   article { padding: 26px 18px 18px; border-radius: 30px }
   article h3, article > p { padding-inline: 6px }

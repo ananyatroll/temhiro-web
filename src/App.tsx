@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
+import type { RefObject } from 'react'
 import { Calculator, Graph, Streak, Timer } from './tools'
 
 // The app is not on Google Play yet. When it is, only this link has to change.
@@ -46,29 +47,35 @@ const questions = [
   { q: 'Is there an iPhone version?', a: 'Not yet. Temhiro works on Android 7 and newer.' },
 ]
 
-const TURN = 3200
+/** Goes to the next picture again and again, but only while the student can see it. */
+function useTurns(box: RefObject<HTMLElement>, isOn: boolean, seconds: number, shown: unknown, next: () => void) {
+  const latest = useRef(next)
+  latest.current = next
+  useEffect(() => {
+    if (!isOn || !box.current) return
+    let isSeen = false
+    const watch = new IntersectionObserver(([entry]) => { isSeen = entry.isIntersecting }, { threshold: 0.25 })
+    watch.observe(box.current)
+    const tick = setInterval(() => { if (isSeen && !document.hidden) latest.current() }, seconds * 1000)
+    return () => { watch.disconnect(); clearInterval(tick) }
+    // A tap changes [shown], so the clock starts again and the next turn does not come too soon
+  }, [box, isOn, seconds, shown])
+}
 
-/** The phones change places by themselves. A tap, a swipe or a dot does it too, and the button stops it. */
+/** The phones change places by themselves. A tap, a swipe or a dot does it too, and the button stops it.
+    With animations turned off on the phone the pages still change, but nothing slides (see index.css). */
 function Showcase() {
   const [front, setFront] = useState(0)
-  const [isPlaying, setIsPlaying] = useState(() => !matchMedia('(prefers-reduced-motion: reduce)').matches)
-  const [isHeld, setIsHeld] = useState(false)
+  const [isPlaying, setIsPlaying] = useState(true)
+  const box = useRef<HTMLDivElement>(null)
   const start = useRef<number | null>(null)
   const swiped = useRef(false)
   const last = pages.length - 1
   const turn = (by: number) => setFront((f) => (f + by + pages.length) % pages.length)
-
-  useEffect(() => {
-    if (!isPlaying || isHeld) return
-    const next = setTimeout(() => { if (!document.hidden) turn(1) }, TURN)
-    const wake = () => { if (!document.hidden) turn(1) }
-    document.addEventListener('visibilitychange', wake)
-    return () => { clearTimeout(next); document.removeEventListener('visibilitychange', wake) }
-  }, [front, isPlaying, isHeld])
+  useTurns(box, isPlaying, 3, front, () => turn(1))
 
   return (
-    <div className="showcase" role="group" aria-label="Pages of the app"
-      onPointerEnter={(e) => e.pointerType === 'mouse' && setIsHeld(true)} onPointerLeave={() => setIsHeld(false)}>
+    <div className="showcase" ref={box} role="group" aria-label="Pages of the app">
       <div className="fan"
         onPointerDown={(e) => { start.current = e.clientX; swiped.current = false }}
         onPointerUp={(e) => {
@@ -105,8 +112,11 @@ function Stack({ shots, shown, alt, className = '' }: { shots: string[]; shown: 
 
 function Packages() {
   const [chosen, choose] = useState(packages[0])
+  const [isTouched, setIsTouched] = useState(false) // what the student chose stays
+  const box = useRef<HTMLElement>(null)
+  useTurns(box, !isTouched, 4, chosen, () => choose((now) => packages[(packages.indexOf(now) + 1) % packages.length]))
   return (
-    <section className="packages" id="packages">
+    <section className="packages" id="packages" ref={box}>
       <div className="wrap split">
         <div>
           <h2>Pick your exam</h2>
@@ -116,10 +126,10 @@ function Packages() {
               const isOpen = p === chosen
               return (
                 <li key={p.name} className={isOpen ? 'open' : ''}>
-                  <button aria-expanded={isOpen} onClick={() => choose(p)}>{p.name}</button>
+                  <button aria-expanded={isOpen} onClick={() => { choose(p); setIsTouched(true) }}>{p.name}</button>
                   <div className="more"><div>
                     <p>{p.text}</p>
-                    {isOpen && <div className="phone inline"><img src={`/img/${p.shot}.webp`} alt={`The ${p.name} page`} width={600} height={1267} loading="lazy" /></div>}
+                    <div className="phone inline"><img src={`/img/${p.shot}.webp`} alt={`The ${p.name} page`} width={600} height={1267} loading="lazy" /></div>
                   </div></div>
                 </li>
               )
@@ -138,15 +148,18 @@ function GetApp({ children = 'Get the app' }: { children?: string }) {
 
 function Languages() {
   const [chosen, choose] = useState('en')
+  const [isTouched, setIsTouched] = useState(false)
+  const box = useRef<HTMLElement>(null)
+  useTurns(box, !isTouched, 3, chosen, () => choose((now) => languages[(languages.findIndex((l) => l.id === now) + 1) % languages.length].id))
   return (
-    <section className="languages" id="languages">
+    <section className="languages" id="languages" ref={box}>
       <div className="wrap split">
         <div>
           <h2>It speaks your language</h2>
           <p className="lead">Tap one and see the app change.</p>
           <div className="choices" role="group" aria-label="App language">
             {languages.map((l) => (
-              <button key={l.id} aria-pressed={chosen === l.id} onClick={() => choose(l.id)}>
+              <button key={l.id} aria-pressed={chosen === l.id} onClick={() => { choose(l.id); setIsTouched(true) }}>
                 <span>{l.hello}</span>
                 <small>{l.name}</small>
               </button>
