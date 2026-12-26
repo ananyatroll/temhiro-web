@@ -179,6 +179,9 @@ details p { color: var(--grey); padding-bottom: 24px; max-width: 38em }
 .last h2 { font-size: clamp(40px, 6vw, 76px) }
 .last .button { margin-top: 32px }
 
+.last .help { margin-top: 20px }
+.last .help a { display: inline-block; padding-block: 10px; font-weight: 700; color: var(--green) }
+
 footer { background: var(--night); color: #e2e8f0; padding-block: 36px }
 footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px 40px }
 footer p a { color: var(--mint-text); font-weight: 700; text-decoration: none; padding-block: 10px }

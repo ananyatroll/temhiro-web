@@ -1,9 +1,8 @@
 import { useEffect, useRef, useState } from 'react'
 import type { RefObject } from 'react'
+import { GetApp } from './download'
 import { Calculator, Graph, Streak, Timer } from './tools'
 
-// The app is not on Google Play yet. When it is, only this link has to change.
-const APP_LINK = 'https://t.me/temhiroapp_official'
 const TELEGRAM = 'https://t.me/temhiroapp_official'
 const LAB = 'https://www.instagram.com/bayablelabs'
 const MAKER = 'https://ananyabayable.tech'
@@ -35,7 +34,7 @@ const languages = [
 ]
 
 const steps = [
-  { title: 'Get the app', text: 'Open our Telegram channel and install Temhiro on your Android phone.' },
+  { title: 'Get the app', text: 'Download temhiro.apk, open it and tap Install. It is one small file for your Android phone.' },
   { title: 'Pick your exam', text: 'Tell the app what you study and choose your language.' },
   { title: 'Try it for 3 days', text: 'The free trial opens some subjects. Buy the package only if it helps you.' },
 ]
@@ -45,6 +44,7 @@ const questions = [
   { q: 'What happens after the 3 free days?', a: 'The lessons lock until you buy the package. Your saved pages and scores stay.' },
   { q: 'How do I pay?', a: 'Choose a package in the app and pay. Then send your payment SMS to our Telegram bot. After we check it, the bot sends you a code that opens your package.' },
   { q: 'Is there an iPhone version?', a: 'Not yet. Temhiro works on Android 7 and newer.' },
+  { q: 'How do I get the newest version?', a: 'Download the app here again and install it over the old one. This site always has the newest version, and your progress stays.' },
 ]
 
 /** Goes to the next picture again and again, but only while the student can see it. */
@@ -142,10 +142,6 @@ function Packages() {
   )
 }
 
-function GetApp({ children = 'Get the app' }: { children?: string }) {
-  return <a className="button" href={APP_LINK} target="_blank" rel="noreferrer">{children}</a>
-}
-
 function Languages() {
   const [chosen, choose] = useState('en')
   const [isTouched, setIsTouched] = useState(false)
@@ -200,7 +196,7 @@ export default function App() {
                 <GetApp />
                 <a className="link" href="#packages">See what is inside</a>
               </div>
-              <p className="small">For Android. Free for 3 days.</p>
+              <p className="small">For Android, {__APP_SIZE__} MB. Free for 3 days.</p>
             </div>
             <Showcase />
           </div>
@@ -236,8 +232,9 @@ export default function App() {
           <div className="wrap">
             <img src="/img/icon.png" alt="" width={112} height={112} loading="lazy" />
             <h2>Start studying today</h2>
-            <p className="lead">Join us on Telegram at @temhiroapp_official and get the app.</p>
-            <GetApp>Open Telegram</GetApp>
+            <p className="lead">Download it now and try it free for 3 days.</p>
+            <GetApp>Download temhiro.apk</GetApp>
+            <p className="help">Need help? <a href={TELEGRAM} target="_blank" rel="noreferrer">@temhiroapp_official</a></p>
           </div>
         </section>
       </main>
