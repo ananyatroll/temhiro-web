@@ -41,6 +41,7 @@ const steps = [
 
 const questions = [
   { q: 'Does it work without internet?', a: 'Yes. Notes, flashcards and practice questions are inside the app. You download a government book once, then you can read it offline.' },
+  { q: 'Can I open my own files in the app?', a: 'Yes. The app opens PDF, Word, PowerPoint, Excel and text files from your phone. Files with a password do not open.' },
   { q: 'What happens after the 3 free days?', a: 'The lessons lock until you buy the package. Your saved pages and scores stay.' },
   { q: 'How do I pay?', a: 'Choose a package in the app and pay. Then send your payment SMS to our Telegram bot. After we check it, the bot sends you a code that opens your package.' },
   { q: 'Is there an iPhone version?', a: 'Not yet. Temhiro works on Android 7 and newer.' },
