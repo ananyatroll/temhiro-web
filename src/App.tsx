@@ -88,7 +88,7 @@ function Showcase() {
           const where = place === 0 ? 'front' : place === 1 ? 'right' : place === last ? 'left' : 'away'
           return (
             <button key={p.shot} className={`phone ${where}`} tabIndex={-1} aria-hidden={place !== 0} onClick={() => { if (!swiped.current) place === last ? turn(-1) : turn(1) }}>
-              <img src={`/img/${p.shot}.webp`} alt={`${p.name} page of the app`} width={600} height={1267} draggable={false} decoding="async" fetchPriority={i === 0 ? 'high' : 'low'} />
+              <img src={`/img/${p.shot}.webp`} alt={`${p.name} page of the app`} width={600} height={1347} draggable={false} decoding="async" fetchPriority={i === 0 ? 'high' : 'low'} />
             </button>
           )
         })}
@@ -105,7 +105,7 @@ function Showcase() {
 function Stack({ shots, shown, alt, className = '' }: { shots: string[]; shown: string; alt: string; className?: string }) {
   return (
     <div className={`phone stack ${className}`}>
-      {shots.map((s) => <img key={s} src={`/img/${s}.webp`} alt={s === shown ? alt : ''} aria-hidden={s !== shown} className={s === shown ? 'on' : ''} width={600} height={1267} loading="lazy" decoding="async" />)}
+      {shots.map((s) => <img key={s} src={`/img/${s}.webp`} alt={s === shown ? alt : ''} aria-hidden={s !== shown} className={s === shown ? 'on' : ''} width={600} height={1347} loading="lazy" decoding="async" />)}
     </div>
   )
 }
@@ -129,7 +129,7 @@ function Packages() {
                   <button aria-expanded={isOpen} onClick={() => { choose(p); setIsTouched(true) }}>{p.name}</button>
                   <div className="more"><div>
                     <p>{p.text}</p>
-                    <div className="phone inline"><img src={`/img/${p.shot}.webp`} alt={`The ${p.name} page`} width={600} height={1267} loading="lazy" /></div>
+                    <div className="phone inline"><img src={`/img/${p.shot}.webp`} alt={`The ${p.name} page`} width={600} height={1347} loading="lazy" /></div>
                   </div></div>
                 </li>
               )
