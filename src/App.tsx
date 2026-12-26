@@ -1,4 +1,5 @@
-import { useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
+import { Calculator, Graph, Streak, Timer } from './tools'
 
 // The app is not on Google Play yet. When it is, only this link has to change.
 const APP_LINK = 'https://t.me/temhiroapp_official'
@@ -6,12 +7,22 @@ const TELEGRAM = 'https://t.me/temhiroapp_official'
 const LAB = 'https://www.instagram.com/bayablelabs'
 const MAKER = 'https://ananyabayable.tech'
 
+// The pages that take turns in the first section, in the order a student meets them
+const pages = [
+  { shot: 'welcome', name: 'Welcome' },
+  { shot: 'choose-dark', name: 'Packages' },
+  { shot: 'home-en', name: 'Home' },
+  { shot: 'subject', name: 'A subject' },
+  { shot: 'exam-start', name: 'Exam' },
+  { shot: 'streak', name: 'Streak' },
+]
+
 const packages = [
-  { name: 'EUEE prep', text: 'Grade 9 to 12 notes, flashcards and government books for every EUEE subject, with practice questions.' },
-  { name: 'UAT practice', text: 'Practice questions for the AAU, AASTU and ASTU admission tests: verbal, math and logic.' },
-  { name: 'Freshman', text: 'Chapter notes, flashcards and course modules for your first-year courses.' },
-  { name: 'University department', text: 'The course list of your own department, year by year. Lessons are still being added.' },
-  { name: 'Exit exam prep', text: 'Practice for the national exit exam of your department.' },
+  { shot: 'home-en', name: 'EUEE prep', text: 'Grade 9 to 12 notes, flashcards and government books for every EUEE subject, with practice questions.' },
+  { shot: 'exam-uat', name: 'UAT practice', text: 'Practice questions for the AAU, AASTU and ASTU admission tests: verbal, math and logic.' },
+  { shot: 'exam-freshman', name: 'Freshman', text: 'Chapter notes, flashcards and course modules for your first-year courses.' },
+  { shot: 'exam-dept', name: 'University department', text: 'The course list of your own department, year by year. Lessons are still being added.' },
+  { shot: 'exam-exit', name: 'Exit exam prep', text: 'Practice for the national exit exam of your department.' },
 ]
 
 const languages = [
@@ -20,13 +31,6 @@ const languages = [
   { id: 'om', name: 'Afaan Oromoo', hello: 'Akkam' },
   { id: 'ti', name: 'ትግርኛ', hello: 'ሰላም' },
   { id: 'so', name: 'Soomaali', hello: 'Asc' },
-]
-
-const tools = [
-  { id: 'streak', title: 'Study a little every day', text: 'A flame grows with your streak, and small goals tell you what to do today.' },
-  { id: 'graph', title: 'See the graph', text: 'Type an equation, then move it and zoom in.' },
-  { id: 'calc', title: 'A scientific calculator', text: 'Sin, cos, logs and powers. A unit converter is there too.' },
-  { id: 'timer', title: 'Focus with a timer', text: 'Choose the minutes and the subject, and watch your week add up.' },
 ]
 
 const steps = [
@@ -42,11 +46,89 @@ const questions = [
   { q: 'Is there an iPhone version?', a: 'Not yet. Temhiro works on Android 7 and newer.' },
 ]
 
-function Phone({ shot, alt, className = '', isFirst = false }: { shot: string; alt: string; className?: string; isFirst?: boolean }) {
+const TURN = 3200
+
+/** The phones change places by themselves. A tap, a swipe or a dot does it too, and the button stops it. */
+function Showcase() {
+  const [front, setFront] = useState(0)
+  const [isPlaying, setIsPlaying] = useState(() => !matchMedia('(prefers-reduced-motion: reduce)').matches)
+  const [isHeld, setIsHeld] = useState(false)
+  const start = useRef<number | null>(null)
+  const swiped = useRef(false)
+  const last = pages.length - 1
+  const turn = (by: number) => setFront((f) => (f + by + pages.length) % pages.length)
+
+  useEffect(() => {
+    if (!isPlaying || isHeld) return
+    const next = setTimeout(() => { if (!document.hidden) turn(1) }, TURN)
+    const wake = () => { if (!document.hidden) turn(1) }
+    document.addEventListener('visibilitychange', wake)
+    return () => { clearTimeout(next); document.removeEventListener('visibilitychange', wake) }
+  }, [front, isPlaying, isHeld])
+
   return (
-    <div className={`phone ${className}`}>
-      <img src={`/img/${shot}.webp`} alt={alt} width={600} height={1267} loading={isFirst ? 'eager' : 'lazy'} decoding="async" />
+    <div className="showcase" role="group" aria-label="Pages of the app"
+      onPointerEnter={(e) => e.pointerType === 'mouse' && setIsHeld(true)} onPointerLeave={() => setIsHeld(false)}>
+      <div className="fan"
+        onPointerDown={(e) => { start.current = e.clientX; swiped.current = false }}
+        onPointerUp={(e) => {
+          const moved = e.clientX - (start.current ?? e.clientX)
+          start.current = null
+          if (Math.abs(moved) > 36) { swiped.current = true; turn(moved < 0 ? 1 : -1) }
+        }}>
+        {pages.map((p, i) => {
+          const place = (i - front + pages.length) % pages.length
+          const where = place === 0 ? 'front' : place === 1 ? 'right' : place === last ? 'left' : 'away'
+          return (
+            <button key={p.shot} className={`phone ${where}`} tabIndex={-1} aria-hidden={place !== 0} onClick={() => { if (!swiped.current) place === last ? turn(-1) : turn(1) }}>
+              <img src={`/img/${p.shot}.webp`} alt={`${p.name} page of the app`} width={600} height={1267} draggable={false} decoding="async" fetchPriority={i === 0 ? 'high' : 'low'} />
+            </button>
+          )
+        })}
+      </div>
+      <div className="player">
+        <button className="play" aria-label={isPlaying ? 'Stop the pages' : 'Play the pages'} onClick={() => setIsPlaying(!isPlaying)}><i className={isPlaying ? 'pause' : 'go'} /></button>
+        {pages.map((p, i) => <button key={p.shot} className="dot" aria-label={p.name} aria-pressed={i === front} onClick={() => setFront(i)}>{i === front && <span>{p.name}</span>}</button>)}
+      </div>
     </div>
+  )
+}
+
+/** All pictures stay on top of each other, so a tap shows the next one at once. */
+function Stack({ shots, shown, alt, className = '' }: { shots: string[]; shown: string; alt: string; className?: string }) {
+  return (
+    <div className={`phone stack ${className}`}>
+      {shots.map((s) => <img key={s} src={`/img/${s}.webp`} alt={s === shown ? alt : ''} aria-hidden={s !== shown} className={s === shown ? 'on' : ''} width={600} height={1267} loading="lazy" decoding="async" />)}
+    </div>
+  )
+}
+
+function Packages() {
+  const [chosen, choose] = useState(packages[0])
+  return (
+    <section className="packages" id="packages">
+      <div className="wrap split">
+        <div>
+          <h2>Pick your exam</h2>
+          <p className="lead">Tap yours to see its page in the app.</p>
+          <ul>
+            {packages.map((p) => {
+              const isOpen = p === chosen
+              return (
+                <li key={p.name} className={isOpen ? 'open' : ''}>
+                  <button aria-expanded={isOpen} onClick={() => choose(p)}>{p.name}</button>
+                  <div className="more"><div>
+                    <p>{p.text}</p>
+                    {isOpen && <div className="phone inline"><img src={`/img/${p.shot}.webp`} alt={`The ${p.name} page`} width={600} height={1267} loading="lazy" /></div>}
+                  </div></div>
+                </li>
+              )
+            })}
+          </ul>
+        </div>
+        <Stack className="beside" shots={packages.map((p) => p.shot)} shown={chosen.shot} alt={`The ${chosen.name} page in the app`} />
+      </div>
+    </section>
   )
 }
 
@@ -71,13 +153,7 @@ function Languages() {
             ))}
           </div>
         </div>
-        {/* All five stay on top of each other, so a tap shows the next one at once */}
-        <div className="phone stack">
-          {languages.map((l) => (
-            <img key={l.id} src={`/img/home-${l.id}.webp`} alt={chosen === l.id ? `The home page of the app in ${l.name}` : ''} aria-hidden={chosen !== l.id}
-              className={chosen === l.id ? 'on' : ''} width={600} height={1267} loading="lazy" decoding="async" />
-          ))}
-        </div>
+        <Stack shots={languages.map((l) => `home-${l.id}`)} shown={`home-${chosen}`} alt="The home page of the app in this language" />
       </div>
     </section>
   )
@@ -113,36 +189,19 @@ export default function App() {
               </div>
               <p className="small">For Android. Free for 3 days.</p>
             </div>
-            <div className="fan">
-              <Phone shot="home-dark" alt="" className="left" isFirst />
-              <Phone shot="choose-dark" alt="" className="right" isFirst />
-              <Phone shot="home-en" alt="The home page of Temhiro with the EUEE subjects" className="front" isFirst />
-            </div>
+            <Showcase />
           </div>
         </section>
 
-        <section className="packages" id="packages">
-          <div className="wrap split">
-            <h2>Pick your exam and start with it</h2>
-            <ul>
-              {packages.map((p) => <li key={p.name}><h3>{p.name}</h3><p>{p.text}</p></li>)}
-            </ul>
-          </div>
-        </section>
+        <Packages />
 
         <Languages />
 
         <section className="tools" id="tools">
           <div className="wrap">
-            <h2>The tools you study with</h2>
-            <div className="grid">
-              {tools.map((x) => (
-                <article key={x.id} className={x.id}>
-                  <div><h3>{x.title}</h3><p>{x.text}</p></div>
-                  <Phone shot={x.id} alt="" />
-                </article>
-              ))}
-            </div>
+            <h2>Try the tools right here</h2>
+            <p className="lead">They are in the app too, and they work without internet.</p>
+            <div className="grid"><Streak /><Graph /><Calculator /><Timer /></div>
           </div>
         </section>
 
