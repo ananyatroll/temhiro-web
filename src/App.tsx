@@ -18,11 +18,12 @@ const pages = [
 ]
 
 const packages = [
-  { shot: 'home-en', name: 'EUEE prep', text: 'Grade 9 to 12 notes, flashcards and government books for every EUEE subject, with practice questions.' },
+  { shot: 'home-en', name: 'ESSLCE prep (EUEE)', text: 'For the Ethiopian Secondary School Leaving Certificate Examination. Grade 9 to 12 notes, flashcards and government books for every subject, with practice questions.' },
   { shot: 'exam-uat', name: 'UAT practice', text: 'Practice questions for the AAU, AASTU and ASTU admission tests: verbal, math and logic.' },
+  { shot: 'exam-remedial', name: 'Remedial', text: 'The Ministry of Education program for students whose ESSLCE result is below the passing mark. Notes, flashcards and practice questions for natural and social science.' },
   { shot: 'exam-freshman', name: 'Freshman', text: 'Chapter notes, flashcards and course modules for your first-year courses.' },
   { shot: 'exam-dept', name: 'University department', text: 'Choose your department, year and semester, then only the courses you need. Lessons are still being added.' },
-  { shot: 'exam-exit', name: 'Exit exam prep', text: 'Practice for the national exit exam of your department.' },
+  { shot: 'exam-exit', name: 'Exit exam prep', text: 'Practice for the national exit exam of your own department, course by course.' },
 ]
 
 const languages = [
