@@ -22,8 +22,8 @@ const packages = [
   { shot: 'exam-uat', name: 'UAT practice', text: 'Practice questions for the AAU, AASTU and ASTU admission tests: verbal, math and logic.' },
   { shot: 'exam-remedial', name: 'Remedial', text: 'The Ministry of Education program for students whose ESSLCE result is below the passing mark. Notes, flashcards and practice questions for natural and social science.' },
   { shot: 'exam-freshman', name: 'Freshman', text: 'Chapter notes, flashcards and course modules for your first-year courses.' },
-  { shot: 'exam-dept', name: 'University department', text: 'Choose your department, year and semester, then only the courses you need. Lessons are still being added.' },
-  { shot: 'exam-exit', name: 'Exit exam prep', text: 'Practice for the national exit exam of your own department, course by course.' },
+  { shot: 'exam-dept', name: 'University department', text: 'Choose from 15 departments, then your year and semester, and only the courses you need. Lessons are still being added.' },
+  { shot: 'exam-exit', name: 'Exit exam prep', text: 'Practice for the national exit exam of your own department, for 15 departments, course by course.' },
 ]
 
 const languages = [
@@ -47,7 +47,7 @@ const questions = [
   { q: 'What happens after the 3 free days?', a: 'The lessons lock until you buy the package. Your saved pages and scores stay.' },
   { q: 'How do I pay?', a: 'Choose a package in the app and pay. Then send your payment SMS to our Telegram bot. After we check it, the bot sends you a code that opens your package.' },
   { q: 'Is there an iPhone version?', a: 'Not yet. Temhiro works on Android 7 and newer.' },
-  { q: 'How do I get the newest version?', a: 'Download the app here again and install it over the old one. This site always has the newest version, and your progress stays.' },
+  { q: 'How do I get the newest version?', a: 'Download the app here again and install it over the old one. The download here is version 4.6, and your progress stays.' },
 ]
 
 /** Goes to the next picture again and again, but only while the student can see it. */
@@ -199,7 +199,7 @@ export default function App() {
                 <GetApp />
                 <a className="link" href="#packages">See what is inside</a>
               </div>
-              <p className="small">For Android, {__APP_SIZE__} MB. Free for 3 days.</p>
+              <p className="small">For Android, {__APP_SIZE__} MB, version 4.6. Free for 3 days.</p>
             </div>
             <Showcase />
           </div>
